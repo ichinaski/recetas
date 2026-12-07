@@ -1,0 +1,12 @@
++++
+title = "Costrata de queso fresco y naranja"
+categories = [ "Postres" ]
+difficulty = "Media"
+time = "60-120 min"
+servings = "6-8 personas"
+ingredients = "Para la masa:\n\n250gr de harina\n50gr de maicena \n150gr de mantequilla fría \n1 cucharadita de impulsor químico \nUna pizca de sal \n150gr de azúcar glas\nLa ralladura de una naranja\n1 huevo\n\nPara el relleno:\n\n500gr de queso fresco (puede ser de vaca, oveja, de cabra)\n1 huevo\nLa ralladura de una naranja\n100gr de azúcar \n1 cucharadita de agua de azahar (opcional)\n"
+preparation = "Para la masa:\n\nEn un robot poner todos los ingredientes excepto el huevo :(harina, maicena, azúcar glas, impulsor químico, sal, ralladura de naranja)y triturar rápidamente hasta conseguir una textura arenosa.\nPasar la masa a un bol, añadir el huevo batido y amasar con las manos hasta conseguir que la masa esté junta.\nNo es una masa elástica,  más bien se parece a la plastilina.\nFormar una bola con la masa, aplanarla un poco, filmarla con película transparente y dejar reposar en la nevera al menos una hora.\n\nPara el relleno:\n\nMezclar todos los ingredientes en un bol. \nSe puede hacer con paciencia y un tenedor o, más rápidamente,  con unas varillas eléctricas. \nDejar reposar en la nevera hasta el momento de montar la tarta.\nCalentar el horno a 180º\n\nPara el montaje:\n\nEstirar la masa con ayuda de un rodillo y con un poco de harina para que no se pegue.\nCuánto más fina se estire , mejor, por ejemplo 1/2 cm.\nPoner la masa en un molde redondo de 24cm de diámetro. \nRecortar lo que sobra de los bordes y presionarlo con los dedos para darle forma.\nSi es posible reservar la base en la nevera unos 30', para que luego en cocción mantenga mejor su forma.\nSacar la base de la nevera, poner una hoja de papel sulfurizado encima y verter algo seco y pesado (por ejemplo garbanzos secos), para el prehorneado.\nHornear la base de la costrata 10'-15' a 180º\nSacar del horno, rellenar con la crema de queso y naranja y volver a hornear unos 25'-30', vigilando sobretodo los últimos 10' que ni la masa ni el relleno se quemen. \nSacar del horno y dejar enfriar encima de una rejilla."
+author = "Amama"
+date = "2026-12-07T22:17:00"
++++
+La receta original viene de un postre napolitano y el queso utilizado es ricota, por lo que se puede utilizar cualquiera de los 2.
