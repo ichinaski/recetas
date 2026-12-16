@@ -1,0 +1,10 @@
++++
+title = "Tarta de manzana crujiente pastis gascon"
+categories = [ "Postres" ]
+difficulty = "Baja"
+time = "30-60 min"
+ingredients = "1,2 kg de manzanas (mitad fuji o pink lady y mitad Granny Smith)\n1 paquete de pasta filo (8 láminas )\n2 cucharadas de vinagre de manzana\n50ml de brandy\n150gr de mantequilla \n70gr de azúcar moreno\n50gr de azúcar blanco\nAzúcar glass para decorar (opcional)\n"
+preparation = "Pelar las manzanas y cortarlas en rodajas.\nMezclarlas en un bol con el azúcar moreno, el brandy y el vinagre.\nPoner 30gr de mantequilla en una sartén a fuego medio.\nCuando se haya derretido y burbujee, añadir las manzanas.\nCocer unos 20', o hasta que hayan reducido todo su líquido y se hayan dorado.\nDevolverlas al bol y esperar a que se templen.\nCalentar el horno a 180º.\nDerretir el resto de la mantequilla.\nUntar un molde de 23cm con un poco de mantequilla derretida.\nPegar en le centro una tira de papel de horno de unos 6cm de ancho y que sobresalga del molde. \nHumedecer un trapo limpio. Sacar las láminas de filo y desenrollarlas.\nCon una brocha de cocina , pintar la primera hoja de masa con mantequilla derretida y espolvorear un poco de azúcar por encima.\nPonerla sobre le molde y tapar el resto de la masa filo con el trapo húmedo. \nAcostar la lámina dentro del molde, dejando que los extremos sobresalgan por fuera.\nRepetir el proceso con otras 3 láminas,  haciendo que los extremos que sobresalgan no coincidan con la lámina anterior (se trata de ir cubriendo todo el borde del molde).\nVerter la manzana en el molde y volver la masa filo que sobresale hacia dentro, como si quisieramos envolverla pero sin aplastarla mucho.\nUntar otras 3  láminas de masa con mantequilla y azúcar,  arrugarlas ligeramente y ponerlas por encima del pastel hasta cubrir la manzana del todo.\nHornear 20'. Si se quiere,  poner otra lámina más de masa filo  untada con mantequilla y azúcar encima del pastel para darle más altura.\nHornear 25' más o hasta que esté bien dorado.\nDejar enfriar y desmoldar .\nLa capa de papel de horno facilita pasar el pastel a un plato."
+author = "Amama"
+date = "2026-12-16T21:52:00"
++++
