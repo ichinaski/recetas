@@ -1,0 +1,16 @@
+{{- /*
+  Resolves an image path as Pages CMS writes it (e.g. "/images/foo.jpg") to the
+  matching file in assets/, ready for resizing. Returns nil when the path is
+  empty, external, missing or not a processable image, so callers can fall back
+  to a plain <img>.
+*/ -}}
+{{- $res := false -}}
+{{- with . -}}
+  {{- $path := strings.TrimPrefix "/" (urls.PathUnescape .) -}}
+  {{- with resources.Get $path -}}
+    {{- if reflect.IsImageResourceProcessable . -}}
+      {{- $res = images.Filter images.AutoOrient . -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $res -}}

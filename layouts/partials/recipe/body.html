@@ -15,8 +15,8 @@
   {{- range $i, $s := . }}{{ $md = printf "%s%d. %s\n" $md (add $i 1) $s }}{{ end -}}
   {{- $md = printf "%s\n" $md -}}
 {{- end -}}
+{{ partial "recipe/hero-image.html" . }}
 {{- with partial "recipe/meta.html" . }}<p>{{ . }}</p>{{ end }}
-{{ with .Params.image }}<img src="{{ . | relURL }}" alt="{{ $.Title }}" class="mw-100">{{ end }}
 {{ $md | .RenderString (dict "display" "block") }}
 {{ with .Content }}<h3 id="notas">Notas</h3>
 {{ . }}{{ end }}
