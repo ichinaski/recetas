@@ -17,7 +17,7 @@
 {{- end -}}
 {{ partial "recipe/hero-image.html" . }}
 {{- /* Pagefind only reads meta inside <article>, so it lives here rather than in <head>. */}}
-{{ with .Params.categories }}<span hidden data-pagefind-meta="category">{{ delimit . ", " }}</span>{{ end }}
+{{ with .Params.categories }}<span hidden data-pagefind-ignore data-pagefind-meta="category">{{ delimit . ", " }}</span>{{ end }}
 {{- with partial "recipe/meta.html" . }}<p>{{ . }}</p>{{ end }}
 {{ $md | .RenderString (dict "display" "block") }}
 {{ with .Content }}<h3 id="notas">Notas</h3>
