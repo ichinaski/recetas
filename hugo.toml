@@ -40,4 +40,3 @@ buildFuture = true
     name = 'Buscar'
     pageRef = '/buscar'
     weight = 30
-

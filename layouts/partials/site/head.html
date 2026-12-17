@@ -1,11 +1,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-{{- $title := cond .IsHome site.Title (printf "%s · %s" .Title site.Title) }}
+{{- $title := cond .IsHome site.Title (printf "%s · %s" (cond (eq .Kind "404") "Página no encontrada" .Title) site.Title) }}
 <title>{{ $title }}</title>
 {{- $desc := site.Params.description }}
 {{- if eq .Section "recetas" }}{{ with .Params.categories }}{{ $desc = printf "Receta de %s: %s." ($.Params.author | default site.Params.author) (delimit . ", " | lower) }}{{ end }}{{ end }}
 <meta name="description" content="{{ $desc }}">
+{{- /* Not on list pages: their page 2, 3... would all point to page 1. */}}
+{{- if or .IsPage .IsHome }}
 <link rel="canonical" href="{{ .Permalink }}">
+{{- end }}
 <meta name="theme-color" content="#FBF6EC">
 {{- /* Set the theme before the page paints, so dark mode never flashes white. */}}
 <script>
@@ -31,7 +34,7 @@
 {{- /* Link previews (WhatsApp and others). */}}
 <meta property="og:site_name" content="{{ site.Title }}">
 <meta property="og:locale" content="es_ES">
-<meta property="og:title" content="{{ cond .IsHome site.Title .Title }}">
+<meta property="og:title" content="{{ cond .IsHome site.Title (cond (eq .Kind "404") "Página no encontrada" .Title) }}">
 <meta property="og:description" content="{{ $desc }}">
 <meta property="og:url" content="{{ .Permalink }}">
 <meta property="og:type" content="{{ cond .IsPage "article" "website" }}">

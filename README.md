@@ -10,7 +10,7 @@ Open [app.pagescms.org](https://app.pagescms.org), pick this repo and edit on `m
 
 ## Running locally
 
-You need [Hugo](https://gohugo.io/installation/) 0.156.0 or later, and Node.js for the search index.
+You need [Hugo](https://gohugo.io/installation/) 0.156.0 or later, Node.js for the search index, and Python 3 to serve it.
 
 ```bash
 git clone https://github.com/ichinaski/recetas.git
