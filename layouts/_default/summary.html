@@ -1,5 +1,9 @@
 <a href="{{ .RelPermalink }}" class="link black dim">
   <div class="relative w-100 bg-white nested-copy-line-height">
+    {{- with .Params.image }}{{ with partial "func/image-resource.html" . }}
+    {{- $thumb := .Process "fill 600x400 webp q75 Smart" }}
+    <img src="{{ $thumb.RelPermalink }}" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}" alt="" loading="lazy" class="db w-100 h-auto">
+    {{- end }}{{ end }}
     <div class="bg-white pa4 gray overflow-hidden">
       {{with .CurrentSection.Title }}<span class="f6 db">{{ . }}</span>{{end}}
       <h1 class="f3 near-black">

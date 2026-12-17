@@ -46,6 +46,15 @@
         const inner = document.createElement('div');
         inner.className = 'bg-white pa4 gray overflow-hidden';
 
+        if (data.meta.image) {
+          const img = document.createElement('img');
+          img.src = data.meta.image;
+          img.alt = '';
+          img.loading = 'lazy';
+          img.className = 'db mw5 h-auto br2 mb3';
+          inner.appendChild(img);
+        }
+
         if (data.meta.category) {
           const cat = document.createElement('span');
           cat.className = 'f6 db';

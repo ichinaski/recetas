@@ -1,6 +1,11 @@
+# Photos live in assets/ so Hugo can resize them at build time (see
+# layouts/partials/func/image-resource.html). Only resized copies are published.
 media:
-  input: static/images
+  input: assets/images
   output: /images
+  extensions: [jpg, jpeg, png, webp]
+  rename: safe
+  maxsize: 20MB
 
 content:
   - name: recetas
@@ -69,6 +74,7 @@ content:
       - name: image
         label: Foto
         type: image
+        description: Foto principal del plato (opcional)
       - name: body
         label: Notas
         type: rich-text
