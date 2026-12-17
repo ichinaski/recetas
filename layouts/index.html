@@ -2,7 +2,7 @@
 {{- $recipes := where site.RegularPages "Section" "recetas" }}
 <section class="hero">
   <h1 class="hand">Todas las recetas de Amama Cris, en un solo cuaderno</h1>
-  {{ partial "site/search-form.html" (dict "placeholder" (printf "Busca entre %d recetas, por nombre o ingrediente" (len $recipes)) "id" "q-home") }}
+  {{ partial "site/search-form.html" (dict "placeholder" "Busca por nombre o ingrediente" "id" "q-home") }}
 </section>
 
 {{- with site.Taxonomies.categories }}
