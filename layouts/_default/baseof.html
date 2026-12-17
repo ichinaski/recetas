@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es">
+<head>
+  {{- partial "site/head.html" . }}
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  {{- block "cookbar" . }}{{ end }}
+  <header class="wrap site-header">
+    {{- partial "site/logo.html" . }}
+    <nav class="site-nav" aria-label="Principal">
+      {{- $current := . }}
+      {{- range site.Menus.main }}
+      {{- $active := or ($current.IsMenuCurrent "main" .) ($current.HasMenuCurrent "main" .) }}
+      <a href="{{ .URL }}"{{ if $active }} aria-current="page"{{ end }}>{{ .Name }}</a>
+      {{- end }}
+      {{ partial "site/theme-toggle.html" . }}
+    </nav>
+  </header>
+  <main id="contenido">
+    {{- block "main" . }}{{ end }}
+  </main>
+  <footer class="site-footer">
+    <p>Recetas de Amama · recetasdeamama.es</p>
+  </footer>
+  {{- with resources.Get "js/main.js" | minify | fingerprint }}
+  <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
+  {{- end }}
+</body>
+</html>

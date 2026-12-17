@@ -1,15 +1,20 @@
 {{ define "main" }}
-  <article class="pa3 pa4-ns nested-copy-line-height">
-    <section class="cf ph3 ph5-l pv3 pv4-l f4 tc-l center measure-wide lh-copy nested-links {{ $.Param "text_color" | compare.Default "mid-gray" }}">
-      {{- .Content -}}
-    </section>
-    <section class="flex-ns mt5 flex-wrap justify-around">
-      {{ range .Paginator.Pages.ByTitle }}
-        <div class="w-100 w-30-l mb4 relative bg-white">
-          {{ .Render "summary" }}
-        </div>
-      {{ end }}
-    </section>
-    {{- template "_internal/pagination.html" . -}}
-  </article>
+{{- $pages := .Pages.ByTitle }}
+{{- $pager := .Paginate $pages }}
+<div class="wrap">
+  <header class="page-head">
+    <h1 class="hand">{{ .Title }}</h1>
+    <p>{{ len $pages }} {{ cond (eq (len $pages) 1) "receta" "recetas" }}{{ if gt $pager.TotalPages 1 }} · página {{ $pager.PageNumber }} de {{ $pager.TotalPages }}{{ end }}</p>
+  </header>
+  <ul class="cards">
+    {{- range $pager.Pages }}<li>{{ partial "recipe/card.html" . }}</li>{{ end }}
+  </ul>
+  {{- if gt $pager.TotalPages 1 }}
+  <nav class="pager" aria-label="Páginas">
+    {{- if $pager.HasPrev }}<a class="btn" href="{{ $pager.Prev.URL }}" rel="prev">← Anteriores</a>{{ else }}<span class="btn" aria-disabled="true">← Anteriores</span>{{ end }}
+    <span class="muted">Página {{ $pager.PageNumber }} de {{ $pager.TotalPages }}</span>
+    {{- if $pager.HasNext }}<a class="btn" href="{{ $pager.Next.URL }}" rel="next">Siguientes →</a>{{ else }}<span class="btn" aria-disabled="true">Siguientes →</span>{{ end }}
+  </nav>
+  {{- end }}
+</div>
 {{ end }}

@@ -1,20 +1,12 @@
 {{ define "main" }}
-  <div class="cf pa3 pa4-m pa4-l mw8 center">
-    <section class="ph4">
-      {{ range $term := .Data.Pages }}
-        <a href="{{ $term.RelPermalink }}" class="link near-black dim">
-          <div class="relative w-100 mb4 bg-white nested-copy-line-height">
-            <div class="bg-white mb3 pa4 pv2 overflow-hidden">
-              <div class="f2">
-                {{ $term.LinkTitle }}
-              </div>
-              <div class="f4 lh-copy">
-                {{ $term.Pages | len }} recetas
-              </div>
-            </div>
-          </div>
-        </a>
-      {{ end }}
-    </section>
-  </div>
+<div class="wrap">
+  <header class="page-head">
+    <h1 class="hand">Categorías</h1>
+  </header>
+  <ul class="terms">
+    {{- range .Data.Terms.Alphabetical }}
+    <li><a href="{{ .Page.RelPermalink }}"><span class="hand">{{ .Page.LinkTitle }}</span><span class="muted">{{ .Count }} {{ cond (eq .Count 1) "receta" "recetas" }}</span></a></li>
+    {{- end }}
+  </ul>
+</div>
 {{ end }}

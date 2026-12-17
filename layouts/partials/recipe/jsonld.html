@@ -1,0 +1,21 @@
+{{- /* Recipe structured data, so search engines can show it as a recipe. */ -}}
+{{- $d := partial "func/recipe-data.html" . -}}
+{{- $ld := dict
+  "@context" "https://schema.org"
+  "@type" "Recipe"
+  "name" .Title
+  "url" .Permalink
+  "author" (dict "@type" "Person" "name" (.Params.author | default site.Params.author))
+  "inLanguage" "es"
+-}}
+{{- if not .Date.IsZero }}{{ $ld = merge $ld (dict "datePublished" (.Date.Format "2006-01-02")) }}{{ end -}}
+{{- with .Params.categories }}{{ $ld = merge $ld (dict "recipeCategory" (delimit . ", ")) }}{{ end -}}
+{{- with .Params.servings }}{{ $ld = merge $ld (dict "recipeYield" .) }}{{ end -}}
+{{- $ing := slice }}{{ range $d.ingredients }}{{ if not .group }}{{ $ing = $ing | append .text }}{{ end }}{{ end -}}
+{{- with $ing }}{{ $ld = merge $ld (dict "recipeIngredient" .) }}{{ end -}}
+{{- $steps := slice }}{{ range $d.steps }}{{ if not .group }}{{ $steps = $steps | append (dict "@type" "HowToStep" "text" .text) }}{{ end }}{{ end -}}
+{{- with $steps }}{{ $ld = merge $ld (dict "recipeInstructions" .) }}{{ end -}}
+{{- with .Params.image }}{{ with partial "func/image-resource.html" . }}
+  {{- $ld = merge $ld (dict "image" (slice (.Process "fill 1200x900 jpg q80 Smart").Permalink)) -}}
+{{- end }}{{ end -}}
+<script type="application/ld+json">{{ $ld | jsonify | safeJS }}</script>

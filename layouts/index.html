@@ -1,0 +1,27 @@
+{{ define "main" }}
+{{- $recipes := where site.RegularPages "Section" "recetas" }}
+<section class="hero">
+  <h1 class="hand">Todas las recetas de Amama Cris, en un solo cuaderno</h1>
+  {{ partial "site/search-form.html" (dict "placeholder" (printf "Busca entre %d recetas, por nombre o ingrediente" (len $recipes)) "id" "q-home") }}
+</section>
+
+{{- with site.Taxonomies.categories }}
+<section class="wrap home-section" aria-labelledby="categorias">
+  <h2 class="hand section-title" id="categorias">Categorías</h2>
+  <ul class="chips">
+    {{- range first 7 .ByCount }}
+    <li><a class="chip" href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }} · {{ .Count }}</a></li>
+    {{- end }}
+    {{- with site.GetPage "/categories" }}<li><a class="chip chip-more" href="{{ .RelPermalink }}">Todas las categorías →</a></li>{{ end }}
+  </ul>
+</section>
+{{- end }}
+
+<section class="wrap home-section" aria-labelledby="recientes" style="padding-bottom:40px">
+  <h2 class="hand section-title" id="recientes">Recién apuntadas</h2>
+  <ul class="cards">
+    {{- range first 6 $recipes.ByDate.Reverse }}<li>{{ partial "recipe/card.html" . }}</li>{{ end }}
+  </ul>
+  <p style="margin:40px 0 0;text-align:center"><a class="btn" href="{{ "recetas/" | relURL }}">Ver todas las recetas</a></p>
+</section>
+{{ end }}

@@ -1,0 +1,7 @@
+{{ define "main" }}
+<section class="hero">
+  <h1 class="hand">Esta página no está en el cuaderno</h1>
+  <p class="muted" style="margin:16px 0 0">Puede que la receta haya cambiado de nombre. Prueba a buscarla.</p>
+  {{ partial "site/search-form.html" (dict "placeholder" "Busca por nombre o ingrediente" "id" "q-404") }}
+</section>
+{{ end }}

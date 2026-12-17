@@ -1,26 +1,43 @@
-baseURL = 'https://example.org/'
+baseURL = 'https://recetasdeamama.es/'
 languageCode = 'es-ES'
 title = 'Recetas de Amama'
-theme = 'ananke'
 defaultContentLanguage = 'es'
-sectionPagesMenu = "main"
+# Keep category names as written in Pages CMS ("Aperitivos y tapas", not "Aperitivos Y Tapas").
+titleCaseStyle = 'firstupper'
 # Pages CMS writes dates in local time without an offset.
 timeZone = 'Europe/Madrid'
 # Never hide a recipe because its date looks like it's in the future.
 buildFuture = true
+
+[params]
+  description = 'Todas las recetas de Amama Cris, en un solo cuaderno.'
+  author = 'Amama'
+
 [pagination]
-  pagerSize = 10
+  pagerSize = 24
 
 [taxonomies]
   category = 'categories'
 
-[menus]
-[[menus.main]]
-    name = 'Categorias'
-    pageRef = '/categories'
-    weight = 30
+[related]
+  includeNewer = true
+  threshold = 0
+  toLower = false
+  [[related.indices]]
+    name = 'categories'
+    weight = 100
 
-[[menus.main]]
+[menus]
+  [[menus.main]]
+    name = 'Recetas'
+    pageRef = '/recetas'
+    weight = 10
+  [[menus.main]]
+    name = 'Categorías'
+    pageRef = '/categories'
+    weight = 20
+  [[menus.main]]
     name = 'Buscar'
     pageRef = '/buscar'
-    weight = 40
+    weight = 30
+

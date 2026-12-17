@@ -2,9 +2,9 @@
 {{- $alt := .PlainText | default .Page.Title -}}
 {{- with partial "func/image-resource.html" .Destination -}}
   {{- $img := .Process "fit 1200x1200 webp q80" -}}
-  <img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ $alt }}"{{ with $.Title }} title="{{ . }}"{{ end }} loading="lazy" class="mw-100 h-auto br2">
+  <img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ $alt }}"{{ with $.Title }} title="{{ . }}"{{ end }} loading="lazy">
 {{- else -}}
   {{- if strings.HasPrefix .Destination "http" -}}
-  <img src="{{ .Destination | safeURL }}" alt="{{ $alt }}"{{ with .Title }} title="{{ . }}"{{ end }} loading="lazy" class="mw-100 h-auto">
+  <img src="{{ .Destination | safeURL }}" alt="{{ $alt }}"{{ with .Title }} title="{{ . }}"{{ end }} loading="lazy">
   {{- end -}}
 {{- end -}}

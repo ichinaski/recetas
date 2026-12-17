@@ -1,6 +1,0 @@
-{{- /* Preview photo when a recipe link is shared (e.g. on WhatsApp). */ -}}
-{{ with .Params.image }}
-  {{- with partial "func/image-resource.html" . }}
-<meta property="og:image" content="{{ (.Process "fill 1200x630 jpg q80 Smart").Permalink }}">
-  {{- end }}
-{{ end }}

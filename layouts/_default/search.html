@@ -1,83 +1,99 @@
 {{ define "main" }}
-<article class="pa3 pa4-ns nested-copy-line-height">
-  <div class="mw8 center">
-    <input id="search-input" class="input-reset ba b--black-20 br2 pa3 mb4 db w-100 f4" type="search" placeholder="Buscar recetas...">
-    <p id="search-empty" class="gray f5" style="display:none">No se encontraron recetas.</p>
-    <section id="search-results"></section>
-  </div>
-</article>
+<div class="wrap search-page">
+  <header class="page-head">
+    <h1 class="hand">Buscar</h1>
+  </header>
+  {{ partial "site/search-form.html" (dict "placeholder" "Busca por nombre o ingrediente" "id" "q") }}
+  <p class="search-status" id="search-status" aria-live="polite"></p>
+  <ul class="cards" id="search-results"></ul>
+  <p class="pager"><button type="button" class="btn" id="search-more" hidden>Ver más recetas</button></p>
+</div>
 <script type="module">
-  const input = document.getElementById('search-input');
-  const resultsEl = document.getElementById('search-results');
-  const emptyEl = document.getElementById('search-empty');
+  const form = document.querySelector('.search-page .search-form');
+  const input = document.getElementById('q');
+  const status = document.getElementById('search-status');
+  const list = document.getElementById('search-results');
 
-  const pagefind = await import('/pagefind/pagefind.js');
-  await pagefind.init();
+  let pagefind;
+  try {
+    pagefind = await import('{{ "pagefind/pagefind.js" | relURL }}');
+    await pagefind.init();
+  } catch (e) {
+    status.textContent = 'La búsqueda no está disponible ahora mismo.';
+    throw e;
+  }
 
-  let debounce;
-  input.addEventListener('input', () => {
-    clearTimeout(debounce);
-    debounce = setTimeout(async () => {
-      resultsEl.innerHTML = '';
-      emptyEl.style.display = 'none';
-
-      const query = input.value.trim();
-      if (!query) return;
-
-      const search = await pagefind.search(query);
-      if (search.results.length === 0) {
-        emptyEl.style.display = '';
-        return;
+  const card = (data) => {
+    const li = document.createElement('li');
+    const a = document.createElement('a');
+    a.href = data.url;
+    if (data.meta.image) {
+      a.className = 'card card-photo';
+      const img = document.createElement('img');
+      img.src = data.meta.image;
+      img.alt = '';
+      img.loading = 'lazy';
+      img.width = 600;
+      img.height = 400;
+      a.append(img);
+    } else {
+      a.className = 'card card-lined lined';
+      if (data.meta.category) {
+        const cat = document.createElement('p');
+        cat.className = 'card-cat';
+        cat.textContent = data.meta.category;
+        a.append(cat);
       }
+    }
+    const title = document.createElement('h3');
+    title.className = 'hand card-title';
+    title.textContent = data.meta.title;
+    a.append(title);
+    const excerpt = document.createElement('p');
+    excerpt.className = 'result-excerpt';
+    excerpt.innerHTML = data.excerpt; // Pagefind escapes the page text and only adds <mark>.
+    a.append(excerpt);
+    li.append(a);
+    return li;
+  };
 
-      for (const result of search.results) {
-        const data = await result.data();
+  const more = document.getElementById('search-more');
+  const PAGE = 24;
+  let latest = 0;
+  let pending = [];
 
-        const card = document.createElement('div');
-        card.className = 'w-100 mb4 relative bg-white';
+  // Loads and shows the next batch of results.
+  const showMore = async () => {
+    const ticket = latest;
+    const batch = pending.splice(0, PAGE);
+    const data = await Promise.all(batch.map((r) => r.data()));
+    if (ticket !== latest) return;
+    list.append(...data.map(card));
+    more.hidden = pending.length === 0;
+  };
 
-        const link = document.createElement('a');
-        link.href = data.url;
-        link.className = 'link black dim';
+  const run = async () => {
+    const query = input.value.trim();
+    const url = new URL(location.href);
+    if (query) url.searchParams.set('q', query); else url.searchParams.delete('q');
+    history.replaceState(null, '', url);
+    const ticket = ++latest;
+    pending = [];
+    more.hidden = true;
+    if (!query) { list.replaceChildren(); status.textContent = ''; more.hidden = true; return; }
+    const search = await pagefind.debouncedSearch(query, {}, 250);
+    if (search === null || ticket !== latest) return; // a newer search replaced this one
+    const n = search.results.length;
+    status.textContent = n === 0 ? 'No hay recetas con eso. Prueba con otra palabra.' : (n === 1 ? '1 receta' : n + ' recetas');
+    list.replaceChildren();
+    pending = search.results.slice();
+    await showMore();
+  };
 
-        const outer = document.createElement('div');
-        outer.className = 'relative w-100 bg-white nested-copy-line-height';
-
-        const inner = document.createElement('div');
-        inner.className = 'bg-white pa4 gray overflow-hidden';
-
-        if (data.meta.image) {
-          const img = document.createElement('img');
-          img.src = data.meta.image;
-          img.alt = '';
-          img.loading = 'lazy';
-          img.className = 'db mw5 h-auto br2 mb3';
-          inner.appendChild(img);
-        }
-
-        if (data.meta.category) {
-          const cat = document.createElement('span');
-          cat.className = 'f6 db';
-          cat.textContent = data.meta.category;
-          inner.appendChild(cat);
-        }
-
-        const title = document.createElement('h1');
-        title.className = 'f3 near-black';
-        title.textContent = data.meta.title;
-        inner.appendChild(title);
-
-        const excerpt = document.createElement('div');
-        excerpt.className = 'nested-links f5 lh-copy nested-copy-line-height';
-        excerpt.innerHTML = data.excerpt;
-        inner.appendChild(excerpt);
-
-        outer.appendChild(inner);
-        link.appendChild(outer);
-        card.appendChild(link);
-        resultsEl.appendChild(card);
-      }
-    }, 300);
-  });
+  more.addEventListener('click', showMore);
+  form.addEventListener('submit', (e) => { e.preventDefault(); run(); });
+  input.addEventListener('input', run);
+  const initial = new URLSearchParams(location.search).get('q');
+  if (initial) { input.value = initial; run(); } else { input.focus(); }
 </script>
 {{ end }}

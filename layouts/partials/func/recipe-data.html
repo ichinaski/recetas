@@ -1,0 +1,24 @@
+{{- /*
+  Parses a recipe's free-text fields. Returns a dict:
+    ingredients, steps: lists of {text, group}. group is true for lines that end in ":"
+      (e.g. "Para la salsa:"), which are shown as small headings, not tickable items.
+    title, subtitle: a trailing "(...)" in the title becomes the subtitle,
+      so "Bizcocho de plátano (banana bread)" shows "(banana bread)" under the title.
+*/ -}}
+{{- $lists := dict -}}
+{{- range $field := slice "ingredients" "preparation" -}}
+  {{- $items := slice -}}
+  {{- range split (index $.Params $field | default "") "\n" -}}
+    {{- with strings.TrimSpace . -}}
+      {{- $items = $items | append (dict "text" . "group" (strings.HasSuffix . ":")) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $lists = merge $lists (dict $field $items) -}}
+{{- end -}}
+{{- $title := .Title -}}
+{{- $subtitle := "" -}}
+{{- with findRESubmatch `^(.+?)\s*(\([^()]+\))\s*$` .Title 1 -}}
+  {{- $title = index (index . 0) 1 -}}
+  {{- $subtitle = index (index . 0) 2 -}}
+{{- end -}}
+{{- return dict "ingredients" $lists.ingredients "steps" $lists.preparation "title" $title "subtitle" $subtitle -}}

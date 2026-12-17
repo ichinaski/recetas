@@ -1,0 +1,6 @@
+{{- /* Search box. Submits to the search page, which runs the query from ?q=. */ -}}
+<form class="search-form" role="search" action="{{ "buscar/" | relURL }}" method="get">
+  <label for="{{ .id }}" class="visually-hidden">Buscar recetas</label>
+  <input id="{{ .id }}" name="q" type="search" placeholder="{{ .placeholder }}" value="{{ .value }}" autocomplete="off">
+  <button type="submit" class="btn btn-primary">Buscar</button>
+</form>

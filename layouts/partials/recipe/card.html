@@ -1,0 +1,22 @@
+{{- /* Recipe card: a polaroid when the recipe has a photo, a lined notebook card when it doesn't. */ -}}
+{{- $meta := slice }}
+{{- with .Params.time }}{{ $meta = $meta | append . }}{{ end }}
+{{- with .Params.difficulty }}{{ $meta = $meta | append . }}{{ end }}
+{{- with .Params.servings }}{{ $meta = $meta | append . }}{{ end }}
+{{- $cat := "" }}{{ with .Params.categories }}{{ $cat = delimit . " · " }}{{ end }}
+{{- $img := false }}{{ with .Params.image }}{{ $img = partial "func/image-resource.html" . }}{{ end }}
+{{- if $img }}
+{{- $thumb := $img.Process "fill 600x400 webp q75 Smart" }}
+<a class="card card-photo" href="{{ .RelPermalink }}">
+  <img src="{{ $thumb.RelPermalink }}" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}" alt="" loading="lazy">
+  <h3 class="hand card-title">{{ .Title }}</h3>
+  {{- $all := $meta }}{{ with $cat }}{{ $all = slice . | append $meta }}{{ end }}
+  {{- with $all }}<p class="card-meta">{{ delimit . " · " }}</p>{{ end }}
+</a>
+{{- else }}
+<a class="card card-lined lined" href="{{ .RelPermalink }}">
+  {{- with $cat }}<p class="card-cat">{{ . }}</p>{{ end }}
+  <h3 class="hand card-title">{{ .Title }}</h3>
+  {{- with $meta }}<p class="card-meta">{{ delimit . " · " }}</p>{{ end }}
+</a>
+{{- end }}

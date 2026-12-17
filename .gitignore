@@ -1,4 +1,4 @@
-# Generated build output — deployed via GitHub Actions, not committed
+# Build output. CI builds and deploys it, so it is not committed.
 public/
 
 # Hugo asset cache
