@@ -1,14 +1,19 @@
-{{- /* Main recipe photo, resized to two widths. Falls back to the raw path if it can't be processed. */ -}}
+{{- /* Main recipe photo, resized to two widths. External URLs are shown as is; broken local paths render nothing. */ -}}
 {{- with .Params.image -}}
   {{- with partial "func/image-resource.html" . -}}
     {{- $sm := .Process "fit 800x800 webp q80" -}}
     {{- $lg := .Process "fit 1600x1600 webp q80" -}}
+    {{- $thumb := .Process "fill 600x400 webp q75 Smart" -}}
     <img src="{{ $lg.RelPermalink }}"
          srcset="{{ $sm.RelPermalink }} {{ $sm.Width }}w, {{ $lg.RelPermalink }} {{ $lg.Width }}w"
-         sizes="(min-width: 60em) 600px, 100vw"
+         sizes="(min-width: 60em) 640px, 100vw"
          width="{{ $lg.Width }}" height="{{ $lg.Height }}"
          alt="{{ $.Title }}" class="db mw-100 h-auto br2 mb3" style="max-height:75vh;width:auto">
+    {{- /* Small thumbnail for search results (Pagefind only reads meta inside <article>). */}}
+    <span hidden data-pagefind-meta="image:{{ $thumb.RelPermalink }}"></span>
   {{- else -}}
-    <img src="{{ . | relURL }}" alt="{{ $.Title }}" class="db mw-100 h-auto br2 mb3" style="max-height:75vh;width:auto">
+    {{- if strings.HasPrefix . "http" -}}
+    <img src="{{ . }}" alt="{{ $.Title }}" class="db mw-100 h-auto br2 mb3" style="max-height:75vh;width:auto">
+    {{- end -}}
   {{- end -}}
 {{- end -}}
