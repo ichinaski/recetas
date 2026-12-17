@@ -77,7 +77,8 @@ content:
         description: Foto principal del plato (opcional)
       - name: body
         label: Notas
-        type: rich-text
+        type: text
+        description: Trucos, variantes o de dónde viene la receta (opcional)
       - name: author
         label: Autor/a
         type: string

@@ -40,3 +40,7 @@ buildFuture = true
     name = 'Buscar'
     pageRef = '/buscar'
     weight = 30
+
+# Notes are plain text from Pages CMS: keep each line break as typed.
+[markup.goldmark.renderer]
+  hardWraps = true
