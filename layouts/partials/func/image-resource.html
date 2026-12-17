@@ -1,16 +1,23 @@
 {{- /*
   Resolves an image path as Pages CMS writes it (e.g. "/images/foo.jpg") to the
-  matching file in assets/, ready for resizing. Returns nil when the path is
-  empty, external, missing or not a processable image, so callers can fall back
-  to a plain <img>.
+  matching file in assets/, auto-rotated and ready for resizing. Returns false
+  when the path is empty, external, missing or not a decodable image (a warning
+  is logged for local paths), so callers can decide what to render instead.
 */ -}}
 {{- $res := false -}}
 {{- with . -}}
-  {{- $path := strings.TrimPrefix "/" (urls.PathUnescape .) -}}
+  {{- $src := . -}}
+  {{- $path := strings.TrimPrefix "/" (urls.PathUnescape $src) -}}
   {{- with resources.Get $path -}}
-    {{- if reflect.IsImageResourceProcessable . -}}
-      {{- $res = images.Filter images.AutoOrient . -}}
+    {{- if eq .MediaType.MainType "image" -}}
+      {{- with try (images.Filter images.AutoOrient .) -}}
+        {{- if .Err }}{{ warnf "Imagen no válida %q: %s" $src .Err }}{{ else }}{{ $res = .Value }}{{ end -}}
+      {{- end -}}
+    {{- else -}}
+      {{- warnf "No es una imagen: %q" $src -}}
     {{- end -}}
+  {{- else -}}
+    {{- if not (strings.HasPrefix $src "http") }}{{ warnf "Imagen no encontrada en assets/: %q" $src }}{{ end -}}
   {{- end -}}
 {{- end -}}
 {{- return $res -}}
